@@ -30,7 +30,78 @@
     <p>I decided that this pong game needed some sound and so I added a small 8 ohm speaker to a separate breadboard and used an LM386 amplifier to drive it.</p>
     <hr>
     <p><em>While playing around with the speaker circuit, I started hearing almost voices in my head. After briefly thinking that I was going crazy, I listened very closely and heard some songs. I noticed that as my hand touched certain parts of the circuit, a radio station was playing. My body has accidentally become an antenna and the LM386 amplifier I was using was amplifying the raw radio signals which were able to be played on the speaker.</em></p>
+    <video width = "640" height="480" controls>
+      <source src="/videos/unexpectedAntenna.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+    <p>This video shows the radio signals I picked up while interacting with the speaker circuit.</p>
+    <hr>
+    <br>
 
+    <p><b>A note on Agentic Coding:</b> After coding the pong game, I found that coding the games was very time consuming. I was more interested in moving with the hardware part and getting on to PCB design. Thus, I decided to experiment with Agentic coding. I found that the various Agents that I used were able to iterate incredibly quickly to varying levels of results. Individually, many of the games are decently coded and perform well. However, I found that the Agents struggled in creating a unified system and some of the code is messy at times.</p>
+    <hr>
+    <br>
 
+    <p>I learned to design an PCB on KiCad through various tutorials online. As this was my first PCB, I found it challenging at first, but I was entirely surprised when the PCB worked the first time I tested it (although V1 had many flaws that I fixed later on in V2). The files for all my PCB designs can be found at the GitHub repo linked at the top of this page.</p>
+    
+    <p>V1 Schematic</p>
+    <img src="/images/V1_Schematic.png" alt="V1 Schematic" width="800">
+
+    <p>Soldering up the comically large V1 PCB (size explained below).</p>
+    <img src="/images/V1_Soldering.jpg" alt="V1 Soldering" width="600">
+
+    <p><b>Flaws and what changed from V1 to V2...</b></p>
+    <ul>
+        <li>The primary change was in size. I shrunk the PCB from 133mm by 170mm to a more standard 100mm by 100mm (<em>Note: I have no idea how I chose the dimensions of 133 by 170 originally, but the board went from being comically large to a more standard size.)</em></li>
+        <br>
+        <li>The dramatic decrease in size meant that the traces had to be routed more intentionally. I completely remapped all the ESP32 pins to reduce crossing traces and the need for vias.</li>
+        <br>
+        <li>I also focused on signal integrity for my SPI traces (between the ESP32 and display) by placing resistors along the high frequency SPI lines.</li>
+        <br>
+        <li>I also routed the speaker trace away from the high frequency SPI lines to minimize interference.</li>
+    </ul>
+
+    <hr>
+
+    <p>The cleaner V2 Schematic</p>
+    <img src="/images/V2_Schematic.png" alt="V2 Schematic" width="800">
+
+    <p>Here is the more compact V2:</p>
+    <img src="/images/V2_3d.jpg" alt="V2 3d Viewer" width="600">
+
+    <p>The fully assembled V2 PCB on the homescreen.</p>
+    <img src="/images/V2_Homescreen.jpg" alt="V2 Homescreen" width="800">
+
+    <p>I finally had a fully functional game console! I played around on the games and was impressed by how far the project had come. From early testing, I realized that the console still had various issues. Reflecting on these issues has helped me learn and improve on future projects.</p>
+
+    <hr>
+
+    <p><b>My Reflection</b></p>
+    <p>This was my first project in which I made a PCB and I am exceptionally proud with the results. While there was much improvement from V1 to V2, there are still some issues I have come across when testing and using the Handheld Console. I have outlined some of the issues below:</p>
+    <ul>
+        <li>The ESP32 sometimes struggles to boot. This issue is likely due to weak battery connections and loosely attached power system on the back. On the back of the PCB, the battery, the buck boost converter, and the charging module are taped to the PCB. The PCB was not designed with this power system in mind nor was the selected converter chosen for efficiency or reliability. (In a similar fashion, the speaker is also taped to the back).</li>
+        
+        <br>
+
+        <li>I have not made a 3d printed case for this project. This is largely because of the irregular shape of the components mounted on the PCB. Large capacitors (among other components) poke through where the case would be. Again, the PCB was not designed specifically to work with a 3d printed case. These are all considerations that should be made earlier on in the process before ordering the PCB to ensure that both parts of the equation fit together.</li>
+        
+        <br>
+        
+        <li>Even through my first 2 revisions and many measurements, the footprint for the ESP32 is slightly too small and pins may need to be bent in order to fit the footprint and be soldered in. <b>This is fixed in V3</b></li>
+        
+        <br>
+
+        <li>These design flaws heavily impact my experience when using the Console. They also make the Console very fragile and difficult to pass around and share.</li>
+    </ul>
+
+<p>Notice the usage of tape:</p>
+<img src="/images/V2_Back.jpg" alt="V2 Back" width="800">
+<hr>
+
+<p><b>So what actually changed from V2 to V3?</b> The only thing changed from V2 to V3 is the ESP32 footprint. In my first two versions, the PCB footprint was much smaller than my microcontroller's footprint. I had to bend the pins to make it fit in. This is mainly because of errors I made in measuring and using other models I had found online. To ensure that the V3 footprint is correct, I first made a CAD model of my ESP32 in Fusion. I then 3d printed it and made sure it was the exact same size. I then made the footprint with the same specifications from CAD and ensured that the CAD model and the footprint fit together.</p>
+
+<hr>
+
+<p>Thank you so much for reading to the end of the project. I hope you enjoyed it. This page was last updated 12/13/2026.</p>
 </body>
 </html>
