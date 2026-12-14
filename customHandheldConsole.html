@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Custom Handheld Console</title>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+  </head>
+  <body>
+    <button class="button"> <a href="index.html">Return Home</a></button>
+    <hr>
+      <h1>Custom Handheld Console</h1>
+      <a href="https://github.com/Matthew-B549/Custom-Handheld-Console/tree/main" target="_blank">This links to my github page for this project.</a>
+    
+      <br>
+      <br>
+    <img src="/images/V2_Homescreen.jpg" alt="Custom Handheld Console Homescreen" width="500">
+    <p>This is what the homescreen of the V2 Console looks like!</p>
+    
+    <hr>
+    <br>
+
+    <p><b>My inspiration:</b> This project was largely inspired by the Nintendo Game Boy. In contrast to the cartridge style, all of the software is installed directly onto the ESP32. The software that I have uploaded includes 15 games (my favorite one being pong), but you are able to code in more of your own. The SD card (visible in the pictures at the bottom) is used to store high scores, but it can be repurposed in the software.</p>
+
+    <p>I started off by thinking what hardware would need to go into the console. My earliest prototyping involved reading in push buttons presss on an ESP32. (I struggled briefly with flashing the ESP32 because I selected the wrong module when uploading from Arduino IDE)</p>
+    <p>I then connected a TFT display to the ESP32 and began learning how to use the <a href="https://github.com/Bodmer/TFT_eSPI" target="_blank">TFT_eSPI library</a> to draw text on the screen</p>
+    <img src="/images/EarlyPrototyping.jpg" alt="Early Prototyping" width="500">
+    <p>This image shows my early breadboarding with the buttons and TFT LCD display (facing the wrong way).</p>
+       
+    <br>
+    <p>After some time playing around with the library I created a simple pong game and had a lot of fun playing on my mess of wires.</p>
+    <p>I decided that this pong game needed some sound and so I added a small 8 ohm speaker to a separate breadboard and used an LM386 amplifier to drive it.</p>
+    <hr>
+    <p><em>While playing around with the speaker circuit, I started hearing almost voices in my head. After briefly thinking that I was going crazy, I listened very closely and heard some songs. I noticed that as my hand touched certain parts of the circuit, a radio station was playing. My body has accidentally become an antenna and the LM386 amplifier I was using was amplifying the raw radio signals which were able to be played on the speaker.</em></p>
+
+
+</body>
+</html>
